@@ -23,3 +23,6 @@ pnpm-debug.log*
 Thumbs.db
 *.tmp
 *.log
+
+# source maps in demo builds
+frontend/public/projects/**/*.map
