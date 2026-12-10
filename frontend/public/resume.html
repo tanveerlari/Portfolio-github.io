@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanveer Lari - Resume / CV</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f1115;
+      color: #e6edf3;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .cv-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .header {
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #58a6ff;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .contact-info {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #8b949e;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .contact-info a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8b949e;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    p, li {
+      font-size: 14px;
+      color: #c9d1d9;
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+    .item {
+      margin-bottom: 14px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #f0f6fc;
+      font-size: 15px;
+    }
+    .item-sub {
+      font-size: 13px;
+      color: #8b949e;
+      margin-bottom: 4px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .skill-card {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .skill-card strong {
+      display: block;
+      color: #58a6ff;
+      font-size: 12px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+    .print-btn {
+      display: inline-block;
+      background: #238636;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      float: right;
+    }
+    .print-btn:hover { background: #2ea043; }
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      .cv-container { border: none; box-shadow: none; background: white; color: black; }
+      .print-btn { display: none; }
+      h1, .item-header { color: black; }
+      p, li { color: #333; }
+      .section-title { color: #555; border-bottom: 1px solid #ccc; }
+      .skill-card { background: white; border: 1px solid #ddd; }
+      .skill-card strong { color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <a href="/" style="color: #8b949e; text-decoration: none; font-size: 13px; font-weight: 500;">← Back to Portfolio</a>
+      <button class="print-btn" onclick="window.print()" style="float: none;">Print / Save PDF</button>
+    </div>
+    
+    <div class="header">
+      <h1>Tanveer Shamsheer Ahmad Lari</h1>
+      <div class="subtitle">Frontend & Software Developer</div>
+      <div class="contact-info">
+        <span>📍 Mumbai, Maharashtra, India</span>
+        <span>📞 +91 7410569185</span>
+        <span>✉️ <a href="mailto:shamsherlari@gmail.com">shamsherlari@gmail.com</a></span>
+        <span>🌐 <a href="https://github.com/tanveerlari" target="_blank">github.com/tanveerlari</a></span>
+      </div>
+    </div>
+
+    <!-- Career Objective -->
+    <div class="section">
+      <div class="section-title">Career Objective</div>
+      <p>
+        I seek opportunities where I can utilize my programming skills in React, JavaScript, and software development for the success of the organization. With hard work and dedication, I aim to continuously expand my technical knowledge while making positive, high-impact contributions.
+      </p>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="section">
+      <div class="section-title">Skills & Technologies</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <strong>Languages</strong>
+          <span>JavaScript (ES6+), C, C++, Java</span>
+        </div>
+        <div class="skill-card">
+          <strong>Web Technologies</strong>
+          <span>React.js, HTML5, CSS3, Tailwind CSS</span>
+        </div>
+        <div class="skill-card">
+          <strong>Professional Skills</strong>
+          <span>Public Speaking, Time Management, Logic</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Projects -->
+    <div class="section">
+      <div class="section-title">Projects</div>
+      
+      <div class="item">
+        <div class="item-header">
+          <span>Dar Al Rehan — Commercial Production Platform</span>
+          <span><a href="https://daralrehanpa.netlify.app/" target="_blank" style="color: #58a6ff; text-decoration: none;">Live Demo ↗</a></span>
+        </div>
+        <div class="item-sub">React.js, Tailwind CSS, Supabase, Responsive UI</div>
+        <p>Production web platform engineered with clean UI hierarchy, optimized performance, and mobile-first responsive architecture.</p>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <span>QuickAI — Multi-Tool AI Hub</span>
+          <span><a href="https://github.com/tanveerlari/QuickAI" target="_blank" style="color: #58a6ff; text-decoration: none;">GitHub ↗</a></span>
+        </div>
+        <div class="item-sub">React.js, JavaScript, Tailwind CSS</div>
+        <p>One unified platform featuring multiple AI-assisted tools and productivity utilities with responsive state management.</p>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <span>Food Ordering System</span>
+          <span><a href="https://github.com/tanveerlari" target="_blank" style="color: #58a6ff; text-decoration: none;">GitHub ↗</a></span>
+        </div>
+        <div class="item-sub">React.js, Tailwind CSS, State Management</div>
+        <p>Interactive restaurant menu and order workflow featuring real-time cart calculations and responsive interface.</p>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <span>CMS Backend Architecture</span>
+          <span><a href="https://github.com/tanveerlari" target="_blank" style="color: #58a6ff; text-decoration: none;">GitHub ↗</a></span>
+        </div>
+        <div class="item-sub">Node.js, Express, RESTful APIs, JWT Auth</div>
+        <p>High-concurrency backend service featuring structured endpoints, data validation, authentication middleware, and database models.</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-title">Experience</div>
+      <div class="item">
+        <div class="item-header">
+          <span>UI/UX & Backend Developer</span>
+          <span>Present</span>
+        </div>
+        <div class="item-sub">Kaizennic</div>
+        <p>Developing intuitive UI/UX frontend interfaces alongside scalable backend architecture and APIs.</p>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>Mathematics Teacher</span>
+          <span>June 2025 – Dec 2025</span>
+        </div>
+        <div class="item-sub">Excellent Classes — Nallasopara (West), Mumbai</div>
+        <p>Delivered structured mathematics coaching, mentored students in analytical problem breakdown, and conducted presentations.</p>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="item">
+        <div class="item-header">
+          <span>H.S.C (Higher Secondary Certificate) — Science</span>
+          <span>2025</span>
+        </div>
+        <div class="item-sub">R.B Harris Jr College</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>S.S.C (Secondary School Certificate) — 71.20%</span>
+          <span>2023</span>
+        </div>
+        <div class="item-sub">Z.B. Zakhira English High School</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+

@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-script: var(--font-italianno), cursive;
+}
+
+.font-script {
+  font-family: var(--font-italianno), cursive;
+  font-weight: 500;
+}
+
+/* Global */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+section {
+  border: none !important;
+  outline: none;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.section-pad {
+  border: none;
+  padding-inline: 1.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fade-text {
+  background: linear-gradient(180deg, #64748b, #232121);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-inline: 5rem;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dashboard */
+
+.dashboard-perspective {
+  perspective: 1400px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.dashboard-float {
+  transform-style: preserve-3d;
+  animation:
+    dashboardEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    dashboardFloat 6s ease-in-out 1.2s infinite;
+  max-width: 100%;
+}
+
+.dashboard-glow {
+  animation: dashboardGlow 6s ease-in-out infinite;
+}
+
+.dashboard-shine {
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 35%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: rotate(18deg);
+  filter: blur(6px);
+  animation: dashboardShine 7s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes dashboardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.92) rotateX(8deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01) rotateX(-1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes dashboardFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotateX(-0.4deg) rotateY(0.4deg);
+  }
+}
+
+@keyframes dashboardGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes dashboardShine {
+  0% {
+    left: -60%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  35% {
+    left: 125%;
+    opacity: 0;
+  }
+
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+/* Mobile Fix */
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .dashboard-perspective {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .dashboard-float {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .dashboard-shine {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-float,
+  .dashboard-glow,
+  .dashboard-shine {
+    animation: none;
+  }
+}

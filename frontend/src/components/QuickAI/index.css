@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme{
+    --color-primary: #5044E5; 
+}
+
+*{
+    font-family: "Outfit", sans-serif;
+}
+
+@layer utilities {
+    .cursor-pointer {
+        cursor: pointer;
+    }
+}
+
+.prose h1 {
+  color: #1E40AF;
+}
+
+.prose p {
+  font-size: 14px;
+}
+
+.prose a {
+  color: blue;
+  text-decoration: underline;
+}
+
+.cl-drawerRoot{
+    z-index: 10;
+}
