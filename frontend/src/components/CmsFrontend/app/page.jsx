@@ -1,21 +1,19 @@
-'use client';
-
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useTheme } from 'next-themes';
+const useTheme = () => ({ theme: 'dark', setTheme: () => {} });
 import { Cloud, UploadCloud } from 'lucide-react';
-import api from '@/lib/api';
+import api from '../lib/api.js';
 
-import AuthView from '@/components/auth/AuthView';
-import Sidebar from '@/components/dashboard/Sidebar';
-import Header from '@/components/dashboard/Header';
-import UploadDropzone from '@/components/dashboard/UploadDropzone';
-import MediaCard from '@/components/dashboard/MediaCard';
-import CreateFolderModal from '@/components/modals/CreateFolderModal';
-import AdminPinModal from '@/components/modals/AdminPinModal';
-import CreateUserModal from '@/components/modals/CreateUserModal';
-import AssignFolderModal from '@/components/modals/AssignFolderModal';
-import ToastContainer from '@/components/ui/ToastContainer';
-import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import AuthView from '../components/auth/AuthView.jsx';
+import Sidebar from '../components/dashboard/Sidebar.jsx';
+import Header from '../components/dashboard/Header.jsx';
+import UploadDropzone from '../components/dashboard/UploadDropzone.jsx';
+import MediaCard from '../components/dashboard/MediaCard.jsx';
+import CreateFolderModal from '../components/modals/CreateFolderModal.jsx';
+import AdminPinModal from '../components/modals/AdminPinModal.jsx';
+import CreateUserModal from '../components/modals/CreateUserModal.jsx';
+import AssignFolderModal from '../components/modals/AssignFolderModal.jsx';
+import ToastContainer from '../components/ui/ToastContainer.jsx';
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx';
 
 export default function CMSPage() {
   const { theme, setTheme } = useTheme();

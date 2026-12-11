@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import { X, UserCheck, Folder } from 'lucide-react';
-import api from '@/lib/api';
+import api from '../../lib/api.js';
 
 export default function AssignFolderModal({ isOpen, onClose, folder, onAssigned }) {
   const [assignedUserId, setAssignedUserId] = useState('');

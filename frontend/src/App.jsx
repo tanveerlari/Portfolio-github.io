@@ -9,9 +9,15 @@ import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import CrmLandingDemoPage from './pages/CrmLandingDemoPage';
+import CmsFrontendDemoPage from './pages/CmsFrontendDemoPage';
 
 function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const demoPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const demoQuery = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('demo') : '';
+  const isCrmDemo = demoQuery === 'crm-landingpage' || demoPath.startsWith('/projects/crm-landingpage');
+  const isCmsDemo = demoQuery === 'cms-frontend' || demoPath.startsWith('/projects/cms-frontend');
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
@@ -31,6 +37,9 @@ function App() {
   }, [theme]);
 
   const isDark = theme === 'dark';
+
+  if (isCrmDemo) return <CrmLandingDemoPage />;
+  if (isCmsDemo) return <CmsFrontendDemoPage />;
 
   return (
     <div className={`min-h-screen font-sans relative overflow-x-hidden ${isDark ? 'bg-[#080808] text-[#ededed] selection:bg-neutral-800 selection:text-white' : 'bg-[#f6f6f3] text-[#171717] selection:bg-neutral-300 selection:text-black'}`}>

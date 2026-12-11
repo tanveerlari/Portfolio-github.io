@@ -1,6 +1,4 @@
-"use client";
-
-import Image from "next/image";
+import Image from '../../next-image-shim.jsx';
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 

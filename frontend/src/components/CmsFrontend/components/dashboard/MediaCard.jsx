@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState } from 'react';
 import { Image as ImageIcon, Video as VideoIcon, Trash2, ExternalLink, Play, Cloud, Download } from 'lucide-react';
 

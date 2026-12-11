@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 

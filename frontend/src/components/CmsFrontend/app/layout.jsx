@@ -1,10 +1,5 @@
 import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-
-export const metadata = {
-  title: 'Kaizennic - Media CMS',
-  description: 'Manage and store your media with ease',
-};
+import { ThemeProvider } from '../components/theme-provider.jsx';
 
 export default function RootLayout({ children }) {
   return (

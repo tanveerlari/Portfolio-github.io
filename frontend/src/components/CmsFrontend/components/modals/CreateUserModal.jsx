@@ -1,9 +1,7 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import { Users, UserPlus, X, Phone, Lock, User, CheckCircle2, Trash2, Shield, Clock, Search } from 'lucide-react';
-import api from '@/lib/api';
-import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import api from '../../lib/api.js';
+import ConfirmDialog from '../ui/ConfirmDialog.jsx';
 
 export default function CreateUserModal({ isOpen, onClose }) {
   const [tab, setTab] = useState('list'); // 'list' or 'create'

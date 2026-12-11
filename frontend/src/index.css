@@ -168,3 +168,14 @@ html[data-theme='light'] .bg-grain { opacity: 0.02 !important; }
 .animate-scaleUp {
   animation: scaleUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+
+/* CRM/CMS demo scoped styles */
+.crm-demo{font-family:Inter,system-ui,sans-serif;background:#fff;color:#0f172a}
+.crm-demo .gradient-text{background:linear-gradient(90deg,#2563eb,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crm-demo .fade-text{background:linear-gradient(180deg,#64748b,#232121);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crm-demo .section-pad{padding-inline:1.5rem}
+@media (min-width:768px){.crm-demo .section-pad{padding-inline:2.5rem}}
+.crm-demo .font-script{font-family:cursive;font-weight:500}
+
+.cms-demo{min-height:100vh}

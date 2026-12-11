@@ -1,7 +1,5 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from '../../next-image-shim.jsx';
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useContactModal } from "./ContactModalContext";

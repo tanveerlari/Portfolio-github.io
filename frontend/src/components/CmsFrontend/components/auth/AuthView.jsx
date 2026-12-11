@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
-import api from '@/lib/api';
+import api from '../../lib/api.js';
 
 export default function AuthView({ onAuthSuccess }) {
   const [contactNumber, setContactNumber] = useState('');

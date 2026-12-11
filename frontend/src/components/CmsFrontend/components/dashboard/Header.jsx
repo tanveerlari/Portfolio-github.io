@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, Menu, Sun, Moon, Users, X } from 'lucide-react';
 

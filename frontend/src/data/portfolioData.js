@@ -136,7 +136,7 @@ export const projectsData = [
     features: ["Product landing page sections","Modern animations and UI layout","Responsive marketing design","Clear CRM value presentation"],
     category: "Next.js / CRM",
     tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-    liveUrl: "/projects/crm-landingpage/index.html",
+    liveUrl: "/?demo=crm-landingpage",
     githubUrl: "https://github.com/tanveerlari",
     status: "UI Demo"
   },
@@ -150,7 +150,7 @@ export const projectsData = [
     features: ["Admin/content management UI","Dashboard-style layout","Reusable frontend components","API-ready CMS interface"],
     category: "Next.js / CMS",
     tech: ["Next.js", "React", "Tailwind CSS", "Axios"],
-    liveUrl: "/projects/cms-frontend/index.html",
+    liveUrl: "/?demo=cms-frontend",
     githubUrl: "https://github.com/tanveerlari",
     status: "UI Demo"
   }

@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import { X, UserPlus, Folder, CornerDownRight } from 'lucide-react';
-import api from '@/lib/api';
+import api from '../../lib/api.js';
 
 export default function CreateFolderModal({ 
   isOpen, 
