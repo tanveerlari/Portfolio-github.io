@@ -1,4 +1,7 @@
-﻿export const personalInfo = {
+﻿const BASE_URL = import.meta.env.BASE_URL || '/';
+const withBase = (path) => `${BASE_URL.replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`;
+
+export const personalInfo = {
   name: "Tanveer Lari",
   fullName: "Tanveer Shamsheer Ahmad Lari",
   handle: "tanveer.lari",
@@ -53,7 +56,7 @@ export const projectsData = [
       features: ["Brand/product presentation sections","Responsive commercial website UI","Modern visual layout and animations","Customer-facing storefront experience"],
       category: "React / Production",
       tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-      liveUrl: "/projects/dar-al-rehan/index.html",
+      liveUrl: withBase("/projects/dar-al-rehan/index.html"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -68,7 +71,7 @@ export const projectsData = [
       features: ["Premium brand landing sections","Product showcase and storefront UI","Responsive modern layout","Visual storytelling for clothing brand"],
       category: "React / Brand UI",
       tech: ["React", "Vite", "Tailwind CSS", "UI Design"],
-      liveUrl: "/projects/morvex/index.html",
+      liveUrl: withBase("/projects/morvex/index.html"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -83,7 +86,7 @@ export const projectsData = [
       features: ["Multi-tool AI interface","Modern dashboard/product UI","Responsive layout","Clean tool navigation experience"],
       category: "React / AI",
       tech: ["React", "Vite", "Tailwind CSS", "API Integration"],
-      liveUrl: "/projects/quickai/index.html",
+      liveUrl: withBase("/projects/quickai/index.html"),
       githubUrl: "https://github.com/tanveerlari/QuickAI",
       status: "UI Demo"
     },
@@ -98,7 +101,7 @@ export const projectsData = [
       features: ["Product collection browsing UI","Responsive storefront layout","Brand-focused hero and product sections","Clean shopping/navigation experience"],
       category: "React / E-Commerce",
       tech: ["React", "Vite", "CSS", "Responsive UI"],
-      liveUrl: "/projects/adoreexclusive/index.html",
+      liveUrl: withBase("/projects/adoreexclusive/index.html"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -113,7 +116,7 @@ export const projectsData = [
       features: ["Course/platform UI screens","Structured learning interface layout","Responsive edtech design","Modern user-friendly navigation"],
       category: "React / EdTech",
       tech: ["React", "Vite", "Tailwind CSS", "Clerk"],
-      liveUrl: "/projects/lms/index.html",
+      liveUrl: withBase("/projects/lms/index.html"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -128,7 +131,7 @@ export const projectsData = [
       features: ["Menu browsing interface","Cart/order flow UI","Responsive food app layout","Clear category and item presentation"],
       category: "React / Food App",
       tech: ["React", "CSS", "JavaScript", "State Management"],
-      liveUrl: "/projects/food-menu/index.html",
+      liveUrl: withBase("/projects/food-menu/index.html"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -143,7 +146,7 @@ export const projectsData = [
       features: ["Product landing page sections","Modern animations and UI layout","Responsive marketing design","Clear CRM value presentation"],
       category: "Next.js / CRM",
       tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-      liveUrl: "/?demo=crm-landingpage",
+      liveUrl: withBase("/?demo=crm-landingpage"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     },
@@ -158,7 +161,7 @@ export const projectsData = [
       features: ["Admin/content management UI","Dashboard-style layout","Reusable frontend components","API-ready CMS interface"],
       category: "Next.js / CMS",
       tech: ["Next.js", "React", "Tailwind CSS", "Axios"],
-      liveUrl: "/?demo=cms-frontend",
+      liveUrl: withBase("/?demo=cms-frontend"),
       githubUrl: "https://github.com/tanveerlari",
       status: "UI Demo"
     }

@@ -16,8 +16,11 @@ function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const demoPath = typeof window !== 'undefined' ? window.location.pathname : '/';
   const demoQuery = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('demo') : '';
-  const isCrmDemo = demoQuery === 'crm-landingpage' || demoPath.startsWith('/projects/crm-landingpage');
-  const isCmsDemo = demoQuery === 'cms-frontend' || demoPath.startsWith('/projects/cms-frontend');
+  const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const crmPath = `${basePath}/projects/crm-landingpage`;
+  const cmsPath = `${basePath}/projects/cms-frontend`;
+  const isCrmDemo = demoQuery === 'crm-landingpage' || demoPath.startsWith(crmPath);
+  const isCmsDemo = demoQuery === 'cms-frontend' || demoPath.startsWith(cmsPath);
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
