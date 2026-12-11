@@ -168,9 +168,6 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
                       {project.highlights}
                     </p>
                   )}
-                  <p className="mt-6 text-xs font-mono text-neutral-500">
-                    Tip: upar right side ke 3-line menu se Features / Technologies / Live Demo dekho.
-                  </p>
                 </div>
               )}
 

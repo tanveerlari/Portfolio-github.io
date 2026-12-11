@@ -15,6 +15,7 @@ function Projects() {
         project={selectedProject}
         onBack={() => setSelectedProject(null)}
         onViewLive={(p) => { setLiveProject(p); }}
+        
       />
     );
   }
