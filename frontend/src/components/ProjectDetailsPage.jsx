@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ExternalLink, Github, Eye, CheckCircle2, Menu, X } from 'lucide-react';
+import { ArrowLeft, Eye, CheckCircle2, Menu, X } from 'lucide-react';
 
 function useTypewriter(text, speed = 28) {
   const [out, setOut] = useState('');
@@ -65,7 +65,11 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive, isPrev
   const activeLabel = sections.find((s) => s.id === active)?.label || 'About';
 
   return (
-    <section ref={containerRef} className="fixed inset-0 z-[80] overflow-y-auto bg-[#080808] text-[#ededed] animate-fadeIn">
+    <section
+      ref={containerRef}
+      data-project-overlay="true"
+      className="fixed inset-0 z-[80] overflow-y-auto bg-[#080808] text-[#ededed] animate-fadeIn"
+    >
       {/* Top bar */}
       <div className="sticky top-0 z-20 border-b border-neutral-900/80 bg-[#080808]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -166,14 +170,6 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive, isPrev
               >
                 <Eye className="w-4 h-4" /> Live Demo
               </button>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-neutral-200 text-sm font-medium transition-colors"
-              >
-                <Github className="w-4 h-4" /> Source Code <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
-              </a>
             </div>
 
             <div className="pt-1">
@@ -236,14 +232,6 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive, isPrev
                     >
                       <Eye className="w-4 h-4" /> Open Live Demo
                     </button>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-neutral-200 text-sm font-medium transition-colors"
-                    >
-                      <Github className="w-4 h-4" /> Source Code <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
-                    </a>
                   </div>
                 </div>
               )}

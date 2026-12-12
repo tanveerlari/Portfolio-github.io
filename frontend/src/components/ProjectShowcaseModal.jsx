@@ -30,6 +30,7 @@ function ProjectShowcaseModal({ project, onClose }) {
 
   return (
     <div
+      data-project-overlay="true"
       className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm animate-fadeIn p-0 sm:p-4 flex items-center justify-center"
       onClick={onClose}
       role="dialog"

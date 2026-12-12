@@ -79,37 +79,40 @@ function Hero() {
           <div className="lg:col-span-5">
             <div className="bg-[#101013] border border-neutral-800/90 rounded-2xl p-5 relative overflow-hidden group hover:border-neutral-700 transition-all duration-300 shadow-xl shadow-black/40">
               
-              {/* Card Header Graphic with Noir Texture */}
-              <div className="w-full h-48 rounded-xl bg-gradient-to-br from-neutral-900 via-[#111115] to-black border border-neutral-800/80 p-4 flex flex-col justify-between relative overflow-hidden">
-                
-                {/* Dot Grid Pattern */}
-                <div 
-                  className="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:14px_14px]"
-                  aria-hidden="true"
+              {/* Card Header Video */}
+              <div className="w-full h-48 rounded-xl bg-black border border-neutral-800/80 relative overflow-hidden">
+                <video
+                  className="absolute inset-0 w-full h-full object-cover"
+                  src={`${import.meta.env.BASE_URL}videos/portfolio-reel-4k.mp4`}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" aria-hidden="true" />
 
                 {/* Top Badge Indicators */}
-                <div className="flex justify-between items-center z-10 font-mono text-[11px]">
-                  <span className="px-2 py-0.5 rounded bg-neutral-950/90 border border-neutral-800 text-neutral-300 flex items-center gap-1.5">
+                <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10 font-mono text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-neutral-950/85 border border-neutral-800 text-neutral-300 flex items-center gap-1.5 backdrop-blur-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     BUILDING
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-neutral-950/90 border border-neutral-800 text-neutral-400">
+                  <span className="px-2 py-0.5 rounded bg-neutral-950/85 border border-neutral-800 text-neutral-400 backdrop-blur-sm">
                     MUMBAI // 2026
                   </span>
                 </div>
 
                 {/* Card Profile Identity */}
-                <div className="z-10 flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-neutral-800/90 border border-neutral-700 flex items-center justify-center font-bold text-white text-base font-mono shadow-inner">
+                <div className="absolute left-4 right-4 bottom-4 z-10 flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-neutral-900/75 border border-neutral-700/80 flex items-center justify-center font-bold text-white text-base font-mono shadow-inner backdrop-blur-sm">
                     TL
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">Tanveer Lari</h3>
-                    <p className="text-xs text-neutral-400 font-mono">@{personalInfo.handle || 'tanveerlari'}</p>
+                    <p className="text-xs text-neutral-300 font-mono">@{personalInfo.handle || 'tanveerlari'}</p>
                   </div>
                 </div>
-
               </div>
 
               {/* Editorial Card Description */}

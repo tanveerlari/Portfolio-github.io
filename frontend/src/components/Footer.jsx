@@ -4,6 +4,7 @@ import { personalInfo } from '../data/portfolioData';
 function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
   };
 
   return (

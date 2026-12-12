@@ -1,13 +1,51 @@
-import { useState } from 'react';
-import { Github, Eye, Sparkles, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Eye, Sparkles, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import ProjectShowcaseModal from './ProjectShowcaseModal';
 import ProjectDetailsPage from './ProjectDetailsPage';
+
+const toSlug = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function Projects() {
   const [activeFilter, setActiveFilter] = useState('ALL');
   const [selectedProject, setSelectedProject] = useState(null);
   const [liveProject, setLiveProject] = useState(null);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      const projectMatch = hash.match(/^#project\/([^/]+)(\/live)?$/);
+      const liveMatch = hash.match(/^#live\/([^/]+)$/);
+
+      if (projectMatch) {
+        const found = projectsData.find((p) => toSlug(p.title) === projectMatch[1]);
+        if (found) {
+          setSelectedProject(found);
+          setLiveProject(projectMatch[2] ? found : null);
+          return;
+        }
+      }
+      if (liveMatch) {
+        const found = projectsData.find((p) => toSlug(p.title) === liveMatch[1]);
+        if (found) {
+          setSelectedProject(null);
+          setLiveProject(found);
+          return;
+        }
+      }
+      setSelectedProject(null);
+      setLiveProject(null);
+    };
+
+    syncFromHash();
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('hashchange', syncFromHash);
+    return () => {
+      window.removeEventListener('popstate', syncFromHash);
+      window.removeEventListener('hashchange', syncFromHash);
+    };
+  }, []);
 
   const filters = ['ALL', 'BRAND / STORE', 'AI / EDTECH', 'FOOD APP'];
 
@@ -19,10 +57,34 @@ function Projects() {
     return true;
   });
 
-  const openDetails = (project) => setSelectedProject(project);
+  const openDetails = (project) => {
+    setSelectedProject(project);
+    window.history.pushState(null, '', `#project/${toSlug(project.title)}`);
+  };
+
+  const closeDetails = () => {
+    setSelectedProject(null);
+    window.history.replaceState(null, '', '#projects');
+  };
+
   const openLive = (project) => {
     setSelectedProject(null);
     setLiveProject(project);
+    window.history.pushState(null, '', `#live/${toSlug(project.title)}`);
+  };
+
+  const openLiveFromDetails = (project) => {
+    setLiveProject(project);
+    window.history.pushState(null, '', `#project/${toSlug(project.title)}/live`);
+  };
+
+  const closeLive = () => {
+    setLiveProject(null);
+    if (selectedProject) {
+      window.history.replaceState(null, '', `#project/${toSlug(selectedProject.title)}`);
+    } else {
+      window.history.replaceState(null, '', '#projects');
+    }
   };
 
   return (
@@ -160,16 +222,6 @@ function Projects() {
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Live</span>
                   </button>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>Source</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
                 </div>
               </div>
 
@@ -184,8 +236,8 @@ function Projects() {
       {selectedProject && (
         <ProjectDetailsPage
           project={selectedProject}
-          onBack={() => setSelectedProject(null)}
-          onViewLive={(p) => setLiveProject(p)}
+          onBack={closeDetails}
+          onViewLive={openLiveFromDetails}
           isPreviewOpen={Boolean(liveProject)}
         />
       )}
@@ -193,7 +245,7 @@ function Projects() {
       {liveProject && (
         <ProjectShowcaseModal
           project={liveProject}
-          onClose={() => setLiveProject(null)}
+          onClose={closeLive}
         />
       )}
 

@@ -7,8 +7,22 @@ function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
+  const syncUrlHash = (hash) => {
+    if (document.querySelector('[data-project-overlay="true"]')) return;
+    const target = hash ? `#${hash}` : `${window.location.pathname}${window.location.search}`;
+    if (window.location.hash !== (hash ? `#${hash}` : '')) {
+      window.history.replaceState(null, '', target);
+    }
+  };
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 120) {
+        setActiveSection('hero');
+        syncUrlHash('');
+      }
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -17,7 +31,13 @@ function Navbar({ onOpenResume }) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActiveSection(id);
+            if (window.scrollY >= 120 || id !== 'hero') {
+              syncUrlHash(id === 'hero' ? '' : id);
+            }
+          }
         });
       },
       { rootMargin: '-30% 0px -60% 0px' }
@@ -48,6 +68,11 @@ function Navbar({ onOpenResume }) {
         <div className="flex items-center gap-3">
           <a
             href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+            }}
             className="font-mono text-sm sm:text-base font-bold tracking-tight text-white hover:text-neutral-300 transition-colors"
           >
             {personalInfo.handle || 'tanveer.dev'}<span className="text-neutral-500 font-normal">_</span>
