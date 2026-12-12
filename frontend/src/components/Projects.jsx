@@ -9,17 +9,6 @@ function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [liveProject, setLiveProject] = useState(null);
 
-  if (selectedProject && !liveProject) {
-    return (
-      <ProjectDetailsPage
-        project={selectedProject}
-        onBack={() => setSelectedProject(null)}
-        onViewLive={(p) => { setLiveProject(p); }}
-        
-      />
-    );
-  }
-
   const filters = ['ALL', 'BRAND / STORE', 'AI / EDTECH', 'FOOD APP'];
 
   const filteredProjects = projectsData.filter((project) => {
@@ -191,6 +180,15 @@ function Projects() {
       </div>
 
       
+
+      {selectedProject && (
+        <ProjectDetailsPage
+          project={selectedProject}
+          onBack={() => setSelectedProject(null)}
+          onViewLive={(p) => setLiveProject(p)}
+          isPreviewOpen={Boolean(liveProject)}
+        />
+      )}
 
       {liveProject && (
         <ProjectShowcaseModal

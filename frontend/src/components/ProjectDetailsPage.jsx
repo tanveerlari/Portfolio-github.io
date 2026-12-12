@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink, Github, Eye, CheckCircle2, Menu, X } from 'lucide-react';
 
 function useTypewriter(text, speed = 28) {
@@ -17,19 +17,29 @@ function useTypewriter(text, speed = 28) {
   return out;
 }
 
-export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
+export default function ProjectDetailsPage({ project, onBack, onViewLive, isPreviewOpen = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('about');
+  const containerRef = useRef(null);
   const title = useTypewriter(project?.title || '', 40);
   const tagline = useTypewriter(project?.tagline || '', 14);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
     setActive('about');
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    containerRef.current?.scrollTo({ top: 0 });
   }, [project?.id]);
 
   useEffect(() => {
+    if (isPreviewOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (menuOpen) setMenuOpen(false);
@@ -38,7 +48,7 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen, onBack]);
+  }, [menuOpen, onBack, isPreviewOpen]);
 
   if (!project) return null;
   const features = project.features?.length
@@ -55,7 +65,7 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
   const activeLabel = sections.find((s) => s.id === active)?.label || 'About';
 
   return (
-    <section className="fixed inset-0 z-[80] overflow-y-auto bg-[#080808] text-[#ededed] animate-fadeIn">
+    <section ref={containerRef} className="fixed inset-0 z-[80] overflow-y-auto bg-[#080808] text-[#ededed] animate-fadeIn">
       {/* Top bar */}
       <div className="sticky top-0 z-20 border-b border-neutral-900/80 bg-[#080808]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -147,6 +157,23 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
               <p className="mt-4 text-base sm:text-lg text-neutral-400 min-h-[3.5rem] leading-relaxed max-w-2xl">
                 {tagline}
               </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => onViewLive(project)}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors cursor-pointer"
+              >
+                <Eye className="w-4 h-4" /> Live Demo
+              </button>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-neutral-200 text-sm font-medium transition-colors"
+              >
+                <Github className="w-4 h-4" /> Source Code <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
             </div>
 
             <div className="pt-1">

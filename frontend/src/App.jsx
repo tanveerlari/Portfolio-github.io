@@ -9,6 +9,7 @@ import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import WelcomeIntro from './components/WelcomeIntro';
 import CrmLandingDemoPage from './pages/CrmLandingDemoPage';
 import CmsFrontendDemoPage from './pages/CmsFrontendDemoPage';
 
@@ -21,6 +22,7 @@ function App() {
   const cmsPath = `${basePath}/projects/cms-frontend`;
   const isCrmDemo = demoQuery === 'crm-landingpage' || demoPath.startsWith(crmPath);
   const isCmsDemo = demoQuery === 'cms-frontend' || demoPath.startsWith(cmsPath);
+  const [showWelcome, setShowWelcome] = useState(() => !(isCrmDemo || isCmsDemo));
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
@@ -50,6 +52,7 @@ function App() {
 
   return (
     <div className={`min-h-screen font-sans relative overflow-x-hidden ${isDark ? 'bg-[#080808] text-[#ededed] selection:bg-neutral-800 selection:text-white' : 'bg-[#f6f6f3] text-[#171717] selection:bg-neutral-300 selection:text-black'}`}>
+      {showWelcome && <WelcomeIntro onComplete={() => setShowWelcome(false)} />}
       
       {/* ======================================================== */}
       {/* ATMOSPHERIC BACKGROUND LAYERS */}
@@ -57,7 +60,7 @@ function App() {
       
       {/* 1. Subtle Cosmic Stars / Stardust Layer */}
       <div 
-        className="fixed inset-0 pointer-events-none opacity-[0.25] z-0 bg-cosmic-grid"
+        className={`fixed inset-0 pointer-events-none z-0 bg-cosmic-grid ${isDark ? 'opacity-[0.25]' : 'opacity-[0.14]'}`}
         aria-hidden="true"
       />
 
@@ -69,12 +72,17 @@ function App() {
 
       {/* 3. Geometric Wire-Mesh Lines — tech blueprint feel */}
       <div 
-        className="fixed inset-0 pointer-events-none opacity-[0.06] z-0"
+        className={`fixed inset-0 pointer-events-none z-0 ${isDark ? 'opacity-[0.06]' : 'opacity-[0.5]'}`}
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
-          `,
+          backgroundImage: isDark
+            ? `
+              linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
+            `
+            : `
+              linear-gradient(rgba(24,24,27,0.035) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(24,24,27,0.035) 1px, transparent 1px)
+            `,
           backgroundSize: '80px 80px'
         }}
         aria-hidden="true"
@@ -82,19 +90,23 @@ function App() {
 
       {/* 4. Ambient Top Illumination Glow */}
       <div 
-        className="fixed top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] pointer-events-none opacity-[0.16] z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-200 via-neutral-900 to-transparent blur-3xl"
+        className={`fixed top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] pointer-events-none z-0 blur-3xl ${
+          isDark
+            ? 'opacity-[0.16] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-200 via-neutral-900 to-transparent'
+            : 'opacity-[0.65] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/70 via-stone-200/40 to-transparent'
+        }`}
         aria-hidden="true"
       />
 
       {/* 5. Floating Gradient Orb — slow-moving warm blob */}
       <div 
-        className="fixed top-[20%] left-[10%] w-[600px] h-[600px] pointer-events-none opacity-[0.035] z-0 rounded-full bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-amber-400 via-transparent to-transparent blur-3xl animate-drift1"
+        className={`fixed top-[20%] left-[10%] w-[600px] h-[600px] pointer-events-none z-0 rounded-full bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-amber-400 via-transparent to-transparent blur-3xl animate-drift1 ${isDark ? 'opacity-[0.035]' : 'opacity-[0.08]'}`}
         aria-hidden="true"
       />
 
       {/* 6. Floating Gradient Orb 2 — slow-moving cool blob */}
       <div 
-        className="fixed bottom-[10%] right-[15%] w-[500px] h-[500px] pointer-events-none opacity-[0.04] z-0 rounded-full bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-emerald-500 via-transparent to-transparent blur-3xl animate-drift2"
+        className={`fixed bottom-[10%] right-[15%] w-[500px] h-[500px] pointer-events-none z-0 rounded-full bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-emerald-500 via-transparent to-transparent blur-3xl animate-drift2 ${isDark ? 'opacity-[0.04]' : 'opacity-[0.09]'}`}
         aria-hidden="true"
       />
 
@@ -102,7 +114,9 @@ function App() {
       <div 
         className="fixed inset-0 pointer-events-none z-[1]"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%)'
+          background: isDark
+            ? 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%)'
+            : 'radial-gradient(ellipse at center, transparent 60%, rgba(24,24,27,0.04) 100%)'
         }}
         aria-hidden="true"
       />
