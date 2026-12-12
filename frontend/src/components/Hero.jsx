@@ -81,9 +81,16 @@ function Hero() {
               
               {/* Card Header Video */}
               <div className="w-full h-48 rounded-xl bg-black border border-neutral-800/80 relative overflow-hidden">
+                <img
+                  src={`${import.meta.env.BASE_URL}og-image.png`}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <video
                   className="absolute inset-0 w-full h-full object-cover"
                   src={`${import.meta.env.BASE_URL}videos/portfolio-reel-4k.mp4`}
+                  poster={`${import.meta.env.BASE_URL}og-image.png`}
                   autoPlay
                   muted
                   loop
