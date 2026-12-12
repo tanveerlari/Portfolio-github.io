@@ -1,7 +1,24 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-const useTheme = () => ({ theme: 'dark', setTheme: () => {} });
 import { Cloud, UploadCloud } from 'lucide-react';
 import api from '../lib/api.js';
+
+const DEMO_TOKEN = 'cms-demo-preview-token';
+const DEMO_USER = { id: 1, name: 'Tanveer Lari', email: 'demo@kaizennic.com', role: 'admin' };
+const makeSvgPreview = (title, c1, c2) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="520" cy="80" r="90" fill="#ffffff" fill-opacity="0.12"/><text x="40" y="290" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#ffffff">${title}</text></svg>`
+  )}`;
+const DEMO_FOLDERS = [
+  { id: 101, name: 'Brand Assets', parent_id: null, assigned_user_id: null },
+  { id: 102, name: 'Product Renders', parent_id: null, assigned_user_id: null },
+  { id: 103, name: 'Social Campaigns', parent_id: 101, assigned_user_id: null },
+];
+const DEMO_MEDIA = [
+  { id: 201, file_name: 'kaizennic-brand-kit.png', file_type: 'image', file_size: 1840000, folder_id: 101, user_name: 'Tanveer Lari', file_url: makeSvgPreview('Brand Kit', '#1d4ed8', '#0f172a') },
+  { id: 202, file_name: 'crm-dashboard-hero.png', file_type: 'image', file_size: 2450000, folder_id: 102, user_name: 'Tanveer Lari', file_url: makeSvgPreview('Dashboard Hero', '#0f766e', '#1e293b') },
+  { id: 203, file_name: 'campaign-launch-banner.png', file_type: 'image', file_size: 1320000, folder_id: 103, user_name: 'Tanveer Lari', file_url: makeSvgPreview('Launch Banner', '#7c3aed', '#1e1b4b') },
+  { id: 204, file_name: 'product-showcase-card.png', file_type: 'image', file_size: 980000, folder_id: 102, user_name: 'Tanveer Lari', file_url: makeSvgPreview('Product Card', '#be123c', '#18181b') },
+];
 
 import AuthView from '../components/auth/AuthView.jsx';
 import Sidebar from '../components/dashboard/Sidebar.jsx';
@@ -16,7 +33,7 @@ import ToastContainer from '../components/ui/ToastContainer.jsx';
 import ConfirmDialog from '../components/ui/ConfirmDialog.jsx';
 
 export default function CMSPage() {
-  const { theme, setTheme } = useTheme();
+  const [theme, setTheme] = useState('dark');
   const fileInputRef = useRef(null);
 
   // Session & User
@@ -105,7 +122,7 @@ export default function CMSPage() {
       }
     }
 
-    const isDark = document.documentElement.classList.contains('dark') || theme === 'dark';
+    const isDark = theme === 'dark';
     if (isDark) {
       document.documentElement.classList.add('dark');
     } else {
@@ -114,14 +131,7 @@ export default function CMSPage() {
   }, [theme]);
 
   const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains('dark') || theme === 'dark';
-    const nextTheme = isDark ? 'light' : 'dark';
-    setTheme(nextTheme);
-    if (nextTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const handleAuthSuccess = (newToken, newUser) => {
@@ -129,6 +139,14 @@ export default function CMSPage() {
     localStorage.setItem('user', JSON.stringify(newUser));
     setToken(newToken);
     setUser(newUser);
+  };
+
+  const handleDemoLogin = () => {
+    setToken(DEMO_TOKEN);
+    setUser(DEMO_USER);
+    setFolders(DEMO_FOLDERS);
+    setMediaList(DEMO_MEDIA);
+    showToast('Loaded offline demo workspace.', 'info', 'Demo Mode');
   };
 
   const handleLogout = () => {
@@ -155,7 +173,7 @@ export default function CMSPage() {
 
   // Fetch Folders
   const loadFolders = useCallback(async () => {
-    if (!token) return;
+    if (!token || token === DEMO_TOKEN) return;
     try {
       const res = await api.get('/folders');
       setFolders(res.data.folders || []);
@@ -166,7 +184,7 @@ export default function CMSPage() {
 
   // Fetch Media
   const loadMedia = useCallback(async () => {
-    if (!token) return;
+    if (!token || token === DEMO_TOKEN) return;
     try {
       let endpoint = '/media/my-media';
       if (user?.role === 'admin' && adminScope === 'all' && !activeFolder) {
@@ -197,6 +215,21 @@ export default function CMSPage() {
 
   const handleUploadFiles = async (files) => {
     if (!files || files.length === 0) return;
+
+    if (token === DEMO_TOKEN) {
+      const demoAdded = files.map((file, idx) => ({
+        id: Date.now() + idx,
+        file_name: file.name,
+        file_type: file.type.startsWith('video/') ? 'video' : 'image',
+        file_size: file.size || 640000,
+        folder_id: activeFolder?.id || 101,
+        user_name: user?.name || 'Tanveer Lari',
+        file_url: makeSvgPreview(file.name.slice(0, 22), '#2563eb', '#0f172a'),
+      }));
+      setMediaList((prev) => [...demoAdded, ...prev]);
+      showToast(`Added ${demoAdded.length} file(s) in demo mode.`, 'success', 'Demo Upload');
+      return;
+    }
 
     const rejectedFiles = files.filter((file) => {
       const maxSize = file.type.startsWith('image/')
@@ -283,6 +316,14 @@ export default function CMSPage() {
 
   // Folder Operations
   const handleCreateFolder = async (folderName, assignedUserId, parentId = null) => {
+    if (token === DEMO_TOKEN) {
+      const created = { id: Date.now(), name: folderName, assigned_user_id: assignedUserId || null, parent_id: parentId || null };
+      setFolders((prev) => [...prev, created]);
+      setIsFolderModalOpen(false);
+      setFolderModalParent(null);
+      showToast(`Folder "${folderName}" created in demo mode!`, 'success');
+      return;
+    }
     try {
       await api.post('/folders', {
         name: folderName,
@@ -309,6 +350,12 @@ export default function CMSPage() {
       confirmText: 'Delete Folder',
       type: 'danger',
       onConfirm: async () => {
+        if (token === DEMO_TOKEN) {
+          setFolders((prev) => prev.filter((f) => f.id !== folderId && f.parent_id !== folderId));
+          if (activeFolder?.id === folderId) setActiveFolder(null);
+          showToast('Folder deleted in demo mode.', 'info');
+          return;
+        }
         try {
           await api.delete(`/folders/${folderId}`);
           if (activeFolder?.id === folderId) {
@@ -332,6 +379,11 @@ export default function CMSPage() {
       confirmText: 'Delete Asset',
       type: 'danger',
       onConfirm: async () => {
+        if (token === DEMO_TOKEN) {
+          setMediaList((prev) => prev.filter((m) => m.id !== mediaId));
+          showToast('Media file removed in demo mode.', 'info');
+          return;
+        }
         try {
           await api.delete(`/media/${mediaId}`);
           showToast('Media file deleted.', 'info');
@@ -357,6 +409,7 @@ export default function CMSPage() {
     return isReady ? (
       <AuthView
         onAuthSuccess={handleAuthSuccess}
+        onDemoLogin={handleDemoLogin}
         theme={theme}
         toggleTheme={toggleTheme}
       />

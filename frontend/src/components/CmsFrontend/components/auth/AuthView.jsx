@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import api from '../../lib/api.js';
+import logoImg from '../../app/icon.png';
 
-export default function AuthView({ onAuthSuccess }) {
+export default function AuthView({ onAuthSuccess, onDemoLogin }) {
   const [contactNumber, setContactNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +59,7 @@ export default function AuthView({ onAuthSuccess }) {
         {/* Kaizennic Logo */}
         <div className="flex justify-center mb-8">
           <img
-            src="/logo.png"
+            src={logoImg}
             alt="Kaizennic Logo"
             className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-sm select-none"
           />
@@ -135,7 +136,7 @@ export default function AuthView({ onAuthSuccess }) {
           </div>
 
           {/* Login Button with Glow Effect */}
-          <div className="pt-2">
+          <div className="pt-2 space-y-3">
             <button
               type="submit"
               disabled={loading}
@@ -143,6 +144,16 @@ export default function AuthView({ onAuthSuccess }) {
             >
               {loading ? 'Logging in...' : 'Login'}
             </button>
+
+            {onDemoLogin && (
+              <button
+                type="button"
+                onClick={onDemoLogin}
+                className="w-full py-3 rounded-full border border-blue-200 dark:border-blue-800/70 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-xs hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition duration-200 cursor-pointer"
+              >
+                Preview Demo Workspace (Offline UI)
+              </button>
+            )}
           </div>
 
         </form>

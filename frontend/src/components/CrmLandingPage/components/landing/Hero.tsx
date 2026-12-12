@@ -77,7 +77,8 @@ export default function Hero() {
         md:pt-36
       "
       style={{
-        backgroundImage: "url('/herobg.png')",
+        backgroundImage:
+          "radial-gradient(circle at 50% 0%, rgba(59,130,246,0.10), transparent 58%), linear-gradient(to bottom, #f8fafc, #ffffff)",
       }}
     >
       <style>{`

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Image from '../../next-image-shim.jsx';
+import logoImg from "../../../CmsFrontend/app/icon.png";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -132,7 +133,7 @@ export default function ContactModal() {
               {/* Logo */}
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 p-2 backdrop-blur">
                 <Image
-                  src="/logo.png"
+                  src={logoImg}
                   alt="Kaizennic Logo"
                   width={48}
                   height={48}

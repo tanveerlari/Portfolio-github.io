@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoImg from "../../../CmsFrontend/app/icon.png";
 
 import {
   LayoutDashboard,
@@ -82,7 +83,7 @@ function SidebarContent({
         <div className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo.png"
+            src={logoImg}
             alt="Kaizennic logo"
             className="h-8 w-8 shrink-0 object-contain"
           />

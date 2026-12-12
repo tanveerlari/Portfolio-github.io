@@ -1,11 +1,15 @@
-﻿/** @type {import('tailwindcss').Config} */
+/** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/App.jsx",
     "./src/main.jsx",
+    "./src/pages/**/*.{js,ts,jsx,tsx}",
     "./src/data/**/*.{js,ts,jsx,tsx}",
     "./src/components/*.{js,ts,jsx,tsx}",
+    "./src/components/CrmLandingPage/**/*.{js,ts,jsx,tsx}",
+    "./src/components/CmsFrontend/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {

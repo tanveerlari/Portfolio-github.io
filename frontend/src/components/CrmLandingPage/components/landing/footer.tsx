@@ -8,6 +8,7 @@ import {
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useContactModal } from "./ContactModalContext";
+import logoImg from "../../../CmsFrontend/app/icon.png";
 
 function FadeUp({
   children,
@@ -151,7 +152,7 @@ export default function Footer() {
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-slate-900">
                     <img
-                      src="/logo.png"
+                      src={logoImg}
                       alt="Kaizennic logo"
                       className="h-full w-full object-cover"
                     />

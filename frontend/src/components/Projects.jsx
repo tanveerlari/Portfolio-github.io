@@ -101,7 +101,7 @@ function Projects() {
                       {project.status.toUpperCase()}
                     </span>
                     <span className="text-[11px] text-neutral-500">
-                      0{project.id} // FRONTEND
+                      {String(project.id).padStart(2, '0')} // FRONTEND
                     </span>
                   </div>
 
@@ -129,7 +129,10 @@ function Projects() {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-neutral-200 transition-colors">
+                  <h3
+                    onClick={() => openDetails(project)}
+                    className="text-xl font-bold text-white tracking-tight group-hover:text-neutral-200 transition-colors cursor-pointer"
+                  >
                     {project.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed font-sans">

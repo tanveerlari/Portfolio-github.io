@@ -30,6 +30,10 @@ function App() {
   });
 
   useEffect(() => {
+    if (isCrmDemo || isCmsDemo) {
+      document.documentElement.removeAttribute('data-theme');
+      return;
+    }
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
     try {
@@ -37,7 +41,7 @@ function App() {
     } catch {
       // ignore storage errors
     }
-  }, [theme]);
+  }, [theme, isCrmDemo, isCmsDemo]);
 
   const isDark = theme === 'dark';
 

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Monitor, Smartphone, ExternalLink, RotateCw } from 'lucide-react';
 
 function ProjectShowcaseModal({ project, onClose }) {
@@ -124,7 +124,7 @@ function ProjectShowcaseModal({ project, onClose }) {
               title={`Project preview: ${project.title}`}
               className="block w-full h-full border-0 bg-white"
               style={{ width: '100%', height: '100%', minHeight: deviceView === 'mobile' ? '640px' : '520px' }}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
               loading="lazy"
             />
           </div>

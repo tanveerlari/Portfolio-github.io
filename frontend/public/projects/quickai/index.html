@@ -5,6 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="./quicklogo1.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quick.ai</title>
+    <script>
+      if (/\/index\.html?$/i.test(location.pathname)) {
+        history.replaceState(null, '', location.pathname.replace(/\/index\.html?$/i, '/') + location.search + location.hash);
+      }
+    </script>
     <script type="module" crossorigin src="./assets/index-_i-nNws5.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Bh-MBFdZ.css">
   </head>

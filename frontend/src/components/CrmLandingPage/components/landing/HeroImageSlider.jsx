@@ -19,7 +19,7 @@ export function HeroImageSlider() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-(--ring) bg-white shadow-xl">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
       <div className="relative aspect-[16/10] w-full">
         <AnimatePresence mode="popLayout">
           <motion.div
@@ -49,7 +49,7 @@ export function HeroImageSlider() {
             onClick={() => setIndex(i)}
             aria-label={`Show slide ${i + 1}`}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index ? "w-6 bg-(--accent)" : "w-1.5 bg-white/70"
+              i === index ? "w-6 bg-blue-600" : "w-1.5 bg-white/70"
             }`}
           />
         ))}

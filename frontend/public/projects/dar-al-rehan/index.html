@@ -8,6 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Dar Al Rehan — Perfumes & Attar</title>
+    <script>
+      if (/\/index\.html?$/i.test(location.pathname)) {
+        history.replaceState(null, '', location.pathname.replace(/\/index\.html?$/i, '/') + location.search + location.hash);
+      }
+    </script>
 
     <!-- 🚫 Aggressive CSS to block and remove Netlify Badge completely -->
     <style>

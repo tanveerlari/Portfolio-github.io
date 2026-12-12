@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ExternalLink, Github, Eye, CheckCircle2, Menu, X } from 'lucide-react';
 
 function useTypewriter(text, speed = 28) {
@@ -24,8 +24,21 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
   const tagline = useTypewriter(project?.tagline || '', 14);
 
   useEffect(() => {
+    setActive('about');
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [project?.id]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (menuOpen) setMenuOpen(false);
+        else onBack();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen, onBack]);
 
   if (!project) return null;
   const features = project.features?.length
@@ -33,13 +46,13 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
     : ['Responsive frontend UI', 'Clean component-based structure', 'Local demo preview inside portfolio'];
 
   const sections = [
-    { id: 'about', label: 'About Project' },
+    { id: 'about', label: 'About' },
     { id: 'features', label: 'Features' },
     { id: 'tech', label: 'Technologies' },
     { id: 'demo', label: 'Live Demo' },
   ];
 
-  const activeLabel = sections.find((s) => s.id === active)?.label || 'About Project';
+  const activeLabel = sections.find((s) => s.id === active)?.label || 'About';
 
   return (
     <section className="fixed inset-0 z-[80] overflow-y-auto bg-[#080808] text-[#ededed] animate-fadeIn">
@@ -124,7 +137,9 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7 space-y-7">
             <div>
-              <p className="text-[11px] font-mono text-emerald-400 mb-3">PROJECT / {String(project.id).padStart(2, '0')}</p>
+              <p className="text-[11px] font-mono text-emerald-400 mb-3">
+                PROJECT / {String(project.id).padStart(2, '0')} · {project.category}
+              </p>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white min-h-[1.2em]">
                 {title}
                 <span className="text-emerald-400 animate-pulse">|</span>
@@ -132,23 +147,6 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
               <p className="mt-4 text-base sm:text-lg text-neutral-400 min-h-[3.5rem] leading-relaxed max-w-2xl">
                 {tagline}
               </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => onViewLive(project)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors cursor-pointer"
-              >
-                <Eye className="w-4 h-4" /> View Live Demo
-              </button>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-neutral-200 text-sm font-medium transition-colors"
-              >
-                <Github className="w-4 h-4" /> Source Code <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
-              </a>
             </div>
 
             <div className="pt-1">
@@ -202,14 +200,24 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
                 <div className="animate-fadeIn">
                   <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4">Live Demo</h2>
                   <p className="text-sm sm:text-[15px] leading-7 text-neutral-300 mb-5 max-w-2xl">
-                    Is project ka frontend UI portfolio ke andar local demo ke form me available hai. Neeche button par click karke actual project UI open karo.
+                    Launch the embedded frontend demo of {project.title} directly inside the portfolio preview.
                   </p>
-                  <button
-                    onClick={() => onViewLive(project)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors cursor-pointer"
-                  >
-                    <Eye className="w-4 h-4" /> Open Live Demo
-                  </button>
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      onClick={() => onViewLive(project)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors cursor-pointer"
+                    >
+                      <Eye className="w-4 h-4" /> Open Live Demo
+                    </button>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-neutral-200 text-sm font-medium transition-colors"
+                    >
+                      <Github className="w-4 h-4" /> Source Code <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
@@ -240,7 +248,6 @@ export default function ProjectDetailsPage({ project, onBack, onViewLive }) {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-neutral-500 font-mono">Selected: {activeLabel}</p>
             </div>
           </div>
         </div>

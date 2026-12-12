@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import logoImg from '../../app/icon.png';
 import { 
   HardDrive, 
   Folder, 
@@ -192,7 +193,7 @@ export default function Sidebar({
       {/* Brand Header */}
       <div className="p-6 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="Kaizennic" className="w-10 h-10 object-contain drop-shadow-sm" />
+          <img src={logoImg} alt="Kaizennic" className="w-10 h-10 object-contain drop-shadow-sm" />
           <div>
             <h1 className="font-bold text-lg tracking-tight">Kaizennic</h1>
             <p className="text-xs text-slate-400 flex items-center gap-1">

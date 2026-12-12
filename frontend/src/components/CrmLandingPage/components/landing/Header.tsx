@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Image from '../../next-image-shim.jsx';
+import logoImg from "../../../CmsFrontend/app/icon.png";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useContactModal } from "./ContactModalContext";
@@ -100,7 +101,7 @@ export default function Header() {
               }}
             >
               <Image
-                src="/logo.png"
+                src={logoImg}
                 alt="Kaizennic logo"
                 width={28}
                 height={28}

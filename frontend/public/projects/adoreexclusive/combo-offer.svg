@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5efe6"/>
+      <stop offset="55%" stop-color="#e8dccb"/>
+      <stop offset="100%" stop-color="#d8c3a5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c5a3c"/>
+      <stop offset="100%" stop-color="#b67d54"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="28" fill="url(#bg)"/>
+  <circle cx="670" cy="110" r="140" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="140" cy="410" r="120" fill="#8c5a3c" fill-opacity="0.1"/>
+  <rect x="64" y="64" width="672" height="372" rx="22" fill="#ffffff" fill-opacity="0.72" stroke="#c8b094" stroke-width="2"/>
+  <rect x="104" y="112" width="180" height="36" rx="18" fill="url(#accent)"/>
+  <text x="194" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#ffffff" letter-spacing="2">COMBO OFFERS</text>
+  <text x="104" y="218" font-family="Georgia, serif" font-size="46" font-weight="bold" fill="#2c1e16">Curated Bedding Sets</text>
+  <text x="104" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#5c4738">Bed Sheets + Cushion Covers + Throws</text>
+  <rect x="104" y="318" width="210" height="56" rx="14" fill="#2c1e16"/>
+  <text x="209" y="352" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f5efe6">Save up to 35%</text>
+</svg>

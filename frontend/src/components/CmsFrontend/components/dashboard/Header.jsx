@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, Menu, Sun, Moon, Users, X } from 'lucide-react';
+import logoImg from '../../app/icon.png';
 
 export default function Header({
   searchQuery,
@@ -57,7 +58,7 @@ export default function Header({
         <div className="md:hidden flex items-center justify-center shrink-0">
           <div className="flex items-center gap-2">
             <img 
-              src="/logo.png" 
+              src={logoImg} 
               alt="Kaizennic Logo" 
               className="w-8 h-8 object-contain drop-shadow-sm select-none" 
             />
